@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class CategoryItem extends StatelessWidget {
   final IconData icon;
@@ -20,26 +21,28 @@ class CategoryItem extends StatelessWidget {
       margin: const EdgeInsets.only(right: 12),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       decoration: BoxDecoration(
-        color: isAll ? Colors.orange : Colors.white,
-        borderRadius: BorderRadius.circular(26),
+        color: isAll ? Color(0xFFFFD27C) : Color(0xFFFFFFFF),
+
+        borderRadius: BorderRadius.circular(39),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.shade300,
-            blurRadius: 4,
+            color: Color(0xFFEFE6E1),
+            blurRadius: 5,
             offset: const Offset(0, 2),
           ),
         ],
       ),
       child: Row(
         children: [
-          Icon(icon, color: isAll ? Colors.red : color),
+          Icon(icon, color: isAll ? Color(0xFFFFA611) : color),
           const SizedBox(width: 6),
           Text(
             label,
-            style: TextStyle(
+            style: GoogleFonts.sen(
               fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: isAll ? Colors.white : Colors.black87,
+              fontWeight: FontWeight.w700,
+              fontStyle: FontStyle.normal,
+              color: isAll ? Color(0xFF32343E) : Color(0xFF32343E),
             ),
           ),
         ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../widgets/category_item.dart';
 import '../widgets/restaurant_card.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -8,7 +9,53 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
+      backgroundColor: const Color(0xFFFFFFFF),
+
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const UserAccountsDrawerHeader(
+              decoration: BoxDecoration(color: Colors.black87),
+              accountName: Text("Rifat User"),
+              accountEmail: Text("bintepasharifat@gmail.com"),
+              currentAccountPicture: CircleAvatar(
+                backgroundColor: Colors.white,
+                child: Icon(Icons.person, size: 40, color: Colors.black87),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.home),
+              title: const Text("Home"),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.person),
+              title: const Text("Profile"),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.settings),
+              title: const Text("Settings"),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.logout),
+              title: const Text("Logout"),
+              onTap: () {
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
+
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -22,36 +69,58 @@ class HomeScreen extends StatelessWidget {
                   // Left: Menu + Location
                   Row(
                     children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade200,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: Colors.grey.shade300),
+                      Builder(
+                        builder: (context) => GestureDetector(
+                          onTap: () {
+                            Scaffold.of(context).openDrawer();
+                          },
+                          child: Container(
+                            width: 45,
+                            height: 45,
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade200,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: const Color(0xFFECF0F4),
+                              ),
+                            ),
+                            child: const Icon(
+                              Icons.menu,
+                              size: 22,
+
+                              color: Colors.black87,
+                            ),
+                          ),
                         ),
-                        child: const Icon(Icons.menu,
-                            size: 22, color: Colors.black87),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 26),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
+                        children: [
                           Text(
                             "DELIVER TO",
-                            style: TextStyle(fontSize: 12, color: Colors.red),
+                            style: GoogleFonts.sen(
+                              color: Color(0xFFFC6E2A),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              fontStyle: FontStyle.normal,
+                            ),
                           ),
                           Row(
                             children: [
                               Text(
                                 "Halal Lab office ",
-                                style: TextStyle(
+                                style: GoogleFonts.sen(
+                                  color: Color(0xFF676767),
+                                  fontWeight: FontWeight.w400,
                                   fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black87,
+                                  fontStyle: FontStyle.normal,
                                 ),
                               ),
-                              Icon(Icons.arrow_drop_down, color: Colors.black54),
+                              Icon(
+                                Icons.arrow_drop_down,
+                                color: Colors.black54,
+                              ),
                             ],
                           ),
                         ],
@@ -70,8 +139,10 @@ class HomeScreen extends StatelessWidget {
                           color: Colors.black87,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.shopping_bag_outlined,
-                            color: Colors.white),
+                        child: const Icon(
+                          Icons.shopping_bag_outlined,
+                          color: Colors.white,
+                        ),
                       ),
                       Positioned(
                         top: -2,
@@ -93,12 +164,31 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 30),
+              RichText(
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                text: TextSpan(
+                  text: 'Hey Halal, ',
+                  style: GoogleFonts.sen(
+                    color: Color(0xFF1E1D1D),
+                    fontSize: 16,
+                    fontStyle: FontStyle.normal,
+                    fontWeight: FontWeight.w400,
+                  ),
 
-              // ✅ Greeting Text
-              const Text(
-                "Hey Halal, Good Afternoon!",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                  children: <TextSpan>[
+                    TextSpan(
+                      text: 'Good Afternoon!',
+                      style: GoogleFonts.sen(
+                        color: Color(0xFF1E1D1D),
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        fontStyle: FontStyle.normal,
+                      ),
+                    ),
+                  ],
+                ),
               ),
 
               const SizedBox(height: 16),
@@ -107,58 +197,72 @@ class HomeScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade200,
+                  color: Color(0xFFF6F6F6),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const TextField(
                   decoration: InputDecoration(
                     hintText: "Search dishes, restaurants",
                     border: InputBorder.none,
-                    icon: Icon(Icons.search, color: Colors.black54),
+                    icon: Icon(
+                      Icons.search,
+                      weight: 15,
+                      color: Color(0xFFA0A5BA),
+                    ),
                   ),
                 ),
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 32),
 
               // ✅ All Categories
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
+                children: [
                   Text(
                     "All Categories",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: GoogleFonts.sen(
+                      color: Color(0xFF32343E),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w400,
+                      fontStyle: FontStyle.normal,
+                    ),
                   ),
                   Row(
                     children: [
                       Text(
                         "See All",
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.black54,
-                          fontWeight: FontWeight.w500,
+                        style: GoogleFonts.sen(
+                          fontSize: 16,
+                          color: Color(0xFF333333),
+                          fontWeight: FontWeight.w400,
+                          fontStyle: FontStyle.normal,
                         ),
                       ),
-                      SizedBox(width: 4),
-                      Icon(Icons.arrow_forward_ios,
-                          size: 14, color: Colors.black54),
+                      SizedBox(width: 5, height: 10),
+                      Icon(
+                        Icons.arrow_forward_ios,
+                        size: 14,
+                        color: Color(0xFFA0A5BA),
+                      ),
                     ],
                   ),
                 ],
               ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 20),
 
               // ✅ Category Scroll
               SizedBox(
                 height: 60,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  children: const [
+                  children: [
                     CategoryItem(
                       icon: Icons.local_fire_department,
                       label: "All",
-                      color: Colors.orange,
+
+                      color: Colors.white,
                       isAll: true,
                     ),
                     CategoryItem(
@@ -185,7 +289,7 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 32),
 
               // ✅ Open Restaurants
               Row(
@@ -193,21 +297,29 @@ class HomeScreen extends StatelessWidget {
                 children: const [
                   Text(
                     "Open Restaurants",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: Color(0xFF32343E),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w400,
+                      fontStyle: FontStyle.normal,
+                    ),
                   ),
                   Row(
                     children: [
                       Text(
                         "See All",
                         style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.black54,
-                          fontWeight: FontWeight.w500,
+                          fontSize: 16,
+                          color: Color(0xFF333333),
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
-                      SizedBox(width: 4),
-                      Icon(Icons.arrow_forward_ios,
-                          size: 14, color: Colors.black54),
+                      SizedBox(width: 5),
+                      Icon(
+                        Icons.arrow_forward_ios,
+                        size: 14,
+                        color: Color(0xFFA0A5BA),
+                      ),
                     ],
                   ),
                 ],
@@ -220,6 +332,7 @@ class HomeScreen extends StatelessWidget {
                 image:
                     "https://images.unsplash.com/photo-1504674900247-0877df9cc836",
                 name: "Rose Garden Restaurant",
+                
                 tags: "Burger · Chicken · Riche · Wings",
                 rating: "4.7",
                 delivery: "Free",

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class RestaurantCard extends StatelessWidget {
   final String image;
@@ -26,8 +27,8 @@ class RestaurantCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.shade300,
-            blurRadius: 6,
+            color: Color(0xFFFFFFFF),
+            blurRadius: 20,
             offset: const Offset(0, 3),
           ),
         ],
@@ -55,18 +56,23 @@ class RestaurantCard extends StatelessWidget {
               children: [
                 Text(
                   name,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
-                Text(tags, style: TextStyle(color: Colors.grey.shade600)),
+                Text(
+                  tags,
+                  style: GoogleFonts.sen(
+                    color: Color(0xFFA0A5BA),
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    fontStyle: FontStyle.normal,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    const Icon(Icons.star, color: Colors.orange, size: 16),
-                    const SizedBox(width: 4),
+                    Icon(Icons.star, color: Color(0xFFFF7622), size: 16),
+                    SizedBox(width: 4),
                     Text(
                       rating,
                       style: const TextStyle(
@@ -75,8 +81,11 @@ class RestaurantCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Icon(Icons.delivery_dining,
-                        color: Colors.redAccent, size: 16),
+                    const Icon(
+                      Icons.delivery_dining,
+                      color: Colors.redAccent,
+                      size: 16,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       delivery,
@@ -86,8 +95,11 @@ class RestaurantCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Icon(Icons.access_time,
-                        color: Colors.orange, size: 16),
+                    const Icon(
+                      Icons.access_time,
+                      color: Colors.orange,
+                      size: 16,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       time,
